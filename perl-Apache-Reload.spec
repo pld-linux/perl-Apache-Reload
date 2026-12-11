@@ -3,13 +3,14 @@
 Summary:	Reload changed modules
 Summary(pl.UTF-8):	Przeładowywanie zmodyfikowanych w trakcie pracy Apache'a modułów
 Name:		perl-Apache-Reload
-Version:	0.11
+Version:	0.14
 Release:	1
 License:	unknown
 Group:		Development/Languages/Perl
 Source0:	http://www.cpan.org/modules/by-module/%{pdir}/%{pdir}-%{pnam}-%{version}.tar.gz
-# Source0-md5:	ec02f93aeef08f2d9e6734645a131a21
+# Source0-md5:	3c9527ba565ba3f21d7a8a1ef1d3e7c5
 URL:		http://search.cpan.org/dist/Apache-Reload/
+BuildRequires:	apache-mod_perl-devel
 BuildRequires:	perl-Apache-Test
 BuildRequires:	perl-devel >= 1:5.8.0
 BuildRequires:	rpm-perlprov >= 4.1-13
@@ -59,6 +60,8 @@ rm -rf $RPM_BUILD_ROOT
 
 %{__make} install \
 	DESTDIR=$RPM_BUILD_ROOT
+
+%{__rm} $RPM_BUILD_ROOT%{perl_vendorarch}/auto/Apache2/Reload/.packlist
 
 %clean
 rm -rf $RPM_BUILD_ROOT
