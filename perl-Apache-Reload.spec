@@ -1,3 +1,6 @@
+# NOTE: obsolete package, do not build. Apache::Reload is bundled with mod_perl
+# and packaged as perl-mod_perl (apache-mod_perl.spec, Obsoletes: perl-Apache-Reload).
+# Building this would conflict with perl-mod_perl (Apache2/Reload.pm).
 %define		pdir	Apache
 %define		pnam	Reload
 Summary:	Reload changed modules
